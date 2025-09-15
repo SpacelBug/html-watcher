@@ -65,3 +65,8 @@ class Page:
                     )
 
         return urls
+
+    def filter_urls_by_name(self, urls, name):
+        for url in urls:
+            if url.get("name") == name:
+                yield url
