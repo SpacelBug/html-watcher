@@ -13,7 +13,9 @@ class Page:
     observable_tag = None
     observable_tags = None
 
-    def __init__(self, url, driver_options={"page_load_strategy": "edge"}):
+    def __init__(
+        self, url, driver_options={"page_load_strategy": "eager", "demon": True}
+    ):
         options = Options()
         options.page_load_strategy = driver_options.get("page_load_strategy")
         options.add_argument("--headless") if driver_options.get("demon") else None
