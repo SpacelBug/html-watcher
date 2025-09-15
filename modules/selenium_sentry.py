@@ -27,32 +27,41 @@ class Page:
         self._driver.get(new_url)
 
     def extract_all_urls(self, named=False) -> list:
+        def find_first_texted_parent(element):
+            text = ''
+
+            while text == '':
+                text = element.find_element(By.XPATH, "..").text
+                element = element.find_element(By.XPATH, "..")
+
+            return text
+
         urls = []
 
         for element in self.observable_tags:
-            if element.get_attribute("src") is not None:
+            if element.get_attribute("src"):
                 if named:
                     urls.append(
                         {
                             "url": element.get_attribute("src"),
-                            "name": element.parent.text,
+                            "name": find_first_texted_parent(element),
                         }
                     )
                 else:
                     urls.append(element.get_attribute("src"))
-            elif element.find_element("source"):
+            elif element.find_element(By.TAG_NAME, "source"):
                 if named:
                     urls.append(
                         {
-                            "url": element.find_element("source").get_attribute("src"),
-                            "name": element.parent.text,
+                            "url": element.find_element(
+                                By.TAG_NAME, "source"
+                            ).get_attribute("src"),
+                            "name": find_first_texted_parent(element),
                         }
                     )
                 else:
-                    urls.append(element.find_element("source").get_attribute("src"))
-    
-    def filter_urls(self):
-        pass
+                    urls.append(
+                        element.find_element(By.TAG_NAME, "source").get_attribute("src")
+                    )
 
-    def download_url_files(self):
-        pass
+        return urls
