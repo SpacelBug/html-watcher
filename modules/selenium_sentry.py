@@ -20,6 +20,7 @@ class Page:
 
         self._driver = webdriver.Chrome(options=options)
         self._driver.get(url)
+        self._driver.implicitly_wait(1)
 
     def find_tags(self, css_selector) -> list:
         self.observable_tags = self._driver.find_elements(By.CSS_SELECTOR, css_selector)
