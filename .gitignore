@@ -1,0 +1,9 @@
+.venv
+.vscode
+__pycache__
+
+downloads
+
+main.ipynb
+test.py
+main.py
