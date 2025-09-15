@@ -70,3 +70,24 @@ class Page:
         for url in urls:
             if url.get("name") == name:
                 yield url
+
+    def download_url_files(self, urls, download_dir="audio_files"):
+        os.chdir("downloads")
+
+        for url in urls:
+            response = requests.get(url.get("url"), stream=True)  # stream=True для больших файлов
+
+            local_filename = url.get("url").split("/")[-1].split("?")[0]
+
+            if response.status_code == 200:
+                os.makedirs(download_dir, exist_ok=True)
+                local_filename = os.path.join(download_dir, local_filename)
+
+                with open(local_filename, "wb") as f:
+                    for chunk in response.iter_content(chunk_size=8192):
+                        f.write(chunk)
+                print(f"Скачано: {local_filename}")
+            else:
+                print(f"Ошибка: {response.status_code}, url: {url.get('url')}")
+
+            sleep(0.5)
